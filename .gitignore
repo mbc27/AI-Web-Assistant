@@ -1,0 +1,14 @@
+# 浏览器自动化临时目录
+.playwright-cli/
+
+# 临时诊断数据
+diag-result.json
+
+# 打包产物与图标源文件（扩展目录内已含所需图标）
+ai-web-assistant-v1.0.0.zip
+icon-master-1536.png
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log

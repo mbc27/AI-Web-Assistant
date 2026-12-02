@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant 网页AI增强工具箱</title>
+  <!-- 本地 Tailwind 工具类，无任何外网请求 -->
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+  <div id="app" class="h-screen flex flex-col">
+
+    <!-- 顶部标题栏 -->
+    <header class="flex items-center justify-between px-3 py-2 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="aia-logo">AI</span>
+        <div>
+          <div class="text-sm font-semibold">AI Assistant</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400" id="site-status">正在检测页面…</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="theme-toggle" class="aia-icon-btn" title="切换深色模式">◐</button>
+        <button id="close-panel" class="aia-icon-btn hidden" title="收起侧边栏">✕</button>
+      </div>
+    </header>
+
+    <!-- 标签页 -->
+    <nav class="aia-tabs">
+      <button class="aia-tab active" data-tab="chat">对话</button>
+      <button class="aia-tab" data-tab="template">模板</button>
+      <button class="aia-tab" data-tab="snippet">片段</button>
+      <button class="aia-tab" data-tab="setting">设置</button>
+    </nav>
+
+    <main class="flex-1 overflow-y-auto p-3">
+
+      <!-- ============ 1. 对话收藏 / 检索 / 导出 ============ -->
+      <section id="panel-chat" class="aia-panel">
+        <input id="search" class="aia-input w-full" placeholder="搜索标题或正文（支持模糊匹配）">
+
+        <div class="flex gap-2 mt-2 flex-wrap">
+          <select id="filter-site" class="aia-select">
+            <option value="">全部站点</option>
+          </select>
+          <select id="filter-folder" class="aia-select">
+            <option value="">全部文件夹</option>
+          </select>
+          <select id="export-mode" class="aia-select">
+            <option value="qa">问答成对</option>
+            <option value="answer">仅回答</option>
+          </select>
+        </div>
+
+        <div class="flex gap-2 mt-2 flex-wrap">
+          <button id="btn-fetch" class="aia-btn">收藏当前页</button>
+          <button id="btn-select-all" class="aia-btn aia-btn-ghost">全选</button>
+          <button id="btn-export" class="aia-btn aia-btn-ghost">导出 Markdown</button>
+          <button id="btn-unfav" class="aia-btn aia-btn-danger">取消收藏</button>
+        </div>
+
+        <div id="diag-box" class="aia-card mt-2 hidden">
+          <div class="text-xs font-semibold mb-1">站点适配诊断</div>
+          <div id="diag-content" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></div>
+        </div>
+
+        <div class="flex items-center justify-between mt-3">
+          <span class="text-xs text-slate-500 dark:text-slate-400" id="chat-count">共 0 条</span>
+          <div class="flex gap-3">
+            <button id="btn-diag" class="aia-link">诊断</button>
+            <button id="btn-manage-folder" class="aia-link">管理文件夹</button>
+          </div>
+        </div>
+
+        <div id="chat-list" class="mt-2 space-y-2"></div>
+      </section>
+
+      <!-- ============ 2. Prompt 模板库 ============ -->
+      <section id="panel-template" class="aia-panel hidden">
+        <div class="flex gap-2 flex-wrap">
+          <button id="btn-new-template" class="aia-btn">新建模板</button>
+          <button id="btn-import-template" class="aia-btn aia-btn-ghost">导入</button>
+          <button id="btn-export-template" class="aia-btn aia-btn-ghost">导出</button>
+          <input id="template-file" type="file" accept="application/json,.json" class="hidden">
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+          模板支持变量占位符 <code class="aia-code-inline">{{变量名}}</code>，点击“使用”后填写变量并一键填入页面输入框（不会自动发送）。
+        </p>
+        <div id="template-list" class="mt-3 space-y-2"></div>
+      </section>
+
+      <!-- ============ 3. 代码片段库 ============ -->
+      <section id="panel-snippet" class="aia-panel hidden">
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          在页面代码块上点击“存片段”即可保存到这里；点击“纯净复制”会自动剔除代码围栏与行号。
+        </p>
+        <div id="snippet-list" class="mt-3 space-y-2"></div>
+      </section>
+
+      <!-- ============ 5. 设置 ============ -->
+      <section id="panel-setting" class="aia-panel hidden">
+        <div class="aia-card">
+          <div class="text-sm font-semibold mb-2">快捷键</div>
+          <label class="aia-field">
+            <span>新建对话</span>
+            <input id="set-newchat" class="aia-input" placeholder="Ctrl+Alt+N">
+          </label>
+          <label class="aia-field">
+            <span>清空输入框</span>
+            <input id="set-clear" class="aia-input" placeholder="Ctrl+Alt+K">
+          </label>
+          <label class="aia-field">
+            <span>定位发送按钮（不自动提交）</span>
+            <input id="set-send" class="aia-input" placeholder="Ctrl+Alt+Enter">
+          </label>
+        </div>
+
+        <div class="aia-card mt-3">
+          <div class="text-sm font-semibold mb-2">页面优化</div>
+          <label class="aia-switch-row"><span>自动折叠超长回答</span><input id="set-autofold" type="checkbox" class="aia-checkbox"></label>
+          <label class="aia-switch-row"><span>智能滚动到底部</span><input id="set-autoscroll" type="checkbox" class="aia-checkbox"></label>
+          <label class="aia-switch-row"><span>隐藏推荐 / 冗余模块</span><input id="set-hiderecommend" type="checkbox" class="aia-checkbox"></label>
+          <label class="aia-switch-row"><span>展开侧栏时页面左移（避免遮挡）</span><input id="set-shiftpage" type="checkbox" class="aia-checkbox"></label>
+          <label class="aia-field">
+            <span>折叠阈值（字符数）</span>
+            <input id="set-threshold" type="number" min="200" class="aia-input">
+          </label>
+        </div>
+
+        <div class="flex gap-2 mt-3 flex-wrap">
+          <button id="btn-save-settings" class="aia-btn">保存设置</button>
+          <button id="btn-reset-settings" class="aia-btn aia-btn-ghost">恢复默认</button>
+          <button id="btn-clear-data" class="aia-btn aia-btn-danger">清空本地数据</button>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+          所有数据仅保存在本机 IndexedDB / storage.local，不联网、不上传。新增站点适配方法见项目说明文档。
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 通用弹窗：模板编辑 / 变量填写 / 文件夹管理 -->
+  <div id="modal-mask" class="aia-modal-mask hidden">
+    <div class="aia-modal">
+      <div class="flex items-center justify-between mb-3">
+        <div id="modal-title" class="text-base font-semibold">标题</div>
+        <button id="modal-close" class="aia-icon-btn">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer" class="flex justify-end gap-2 mt-3"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="aia-toast hidden"></div>
+
+  <script src="../assets/site-adapters.js"></script>
+  <script src="../assets/db.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>

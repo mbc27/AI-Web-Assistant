@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "AI Assistant 网页AI增强工具箱",
+  "version": "1.0.0",
+  "description": "纯本地运行的 AI 网页版增强工具：对话收藏与全文检索、Prompt 模板、代码块增强、Markdown 导出、页面体验优化。不上传任何对话内容。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "AI Assistant 网页AI增强工具箱",
+    "default_popup": "sidebar/sidebar.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://doubao.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.deepseek.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://www.kimi.com/*",
+        "https://kimi.com/*",
+        "https://tongyi.aliyun.com/*",
+        "https://qwen.ai/*",
+        "https://www.qwen.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://yuanbao.tencent.com/*",
+        "https://lingma.aliyun.com/*"
+      ],
+      "js": [
+        "assets/site-adapters.js",
+        "content-script.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sidebar/sidebar.html"
+      ],
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://doubao.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.deepseek.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://www.kimi.com/*",
+        "https://kimi.com/*",
+        "https://tongyi.aliyun.com/*",
+        "https://qwen.ai/*",
+        "https://www.qwen.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://yuanbao.tencent.com/*",
+        "https://lingma.aliyun.com/*"
+      ]
+    }
+  ]
+}

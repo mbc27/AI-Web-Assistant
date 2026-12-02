@@ -1,0 +1,227 @@
+/**
+ * sidebar/sidebar.css —— 侧边栏组件样式
+ * 仅负责组件级样式；布局与配色工具类由 assets/tailwind.css 提供。
+ */
+:root {
+  --aia-surface: #ffffff;
+  --aia-surface-2: #f8fafc;
+  --aia-border: #e2e8f0;
+  --aia-text: #1e293b;
+  --aia-muted: #64748b;
+  --aia-primary: #2563eb;
+  --aia-hover: #f1f5f9;
+}
+.dark {
+  --aia-surface: #1e293b;
+  --aia-surface-2: #0f172a;
+  --aia-border: #334155;
+  --aia-text: #f1f5f9;
+  --aia-muted: #94a3b8;
+  --aia-primary: #60a5fa;
+  --aia-hover: #334155;
+}
+
+/* 固定尺寸：popup 模式下不被内容挤压，标签横排，且一次能看到多条数据 */
+html, body { width: 460px; min-width: 460px; height: 560px; }
+/* iframe 模式下撑满面板，避免留白边 */
+html.in-iframe, html.in-iframe body { width: 100%; min-width: 0; height: 100%; }
+/* 应用容器跟随父高度（覆盖 tailwind 的 100vh） */
+#app { height: 100%; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--aia-border); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 顶部 Logo */
+.aia-logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .5px;
+}
+
+/* 图标按钮 */
+.aia-icon-btn {
+  width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--aia-border);
+  background: var(--aia-surface); color: var(--aia-text);
+  cursor: pointer; line-height: 1; font-size: 13px;
+}
+.aia-icon-btn:hover { background: var(--aia-hover); }
+
+/* 标签页 */
+.aia-tabs {
+  display: flex; gap: 4px; padding: 6px 8px 0;
+  background: var(--aia-surface); border-bottom: 1px solid var(--aia-border);
+}
+.aia-tab {
+  flex: 1; white-space: nowrap; text-align: center;
+  padding: 6px 8px; font-size: 13px; border: 0; background: transparent;
+  color: var(--aia-muted); cursor: pointer; border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid transparent;
+}
+.aia-tab:hover { color: var(--aia-text); }
+.aia-tab.active { color: var(--aia-primary); border-bottom-color: var(--aia-primary); font-weight: 600; }
+
+/* 对话卡片：左侧问答内容 + 底部元信息，竖线分隔，右侧三按钮竖排 */
+.aia-conv-card { display: flex; gap: 0; align-items: stretch; padding: 8px 10px; }
+.aia-conv-main { flex: 1; min-width: 0; padding-right: 10px; }
+.aia-conv-side {
+  flex: 0 0 62px; text-align: right;
+  border-left: 1px solid var(--aia-border); padding-left: 8px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+}
+.aia-conv-side .aia-link { font-size: 12px; white-space: nowrap; display: block; }
+.aia-conv-row { display: flex; align-items: flex-start; gap: 6px; line-height: 1.5; }
+.aia-conv-row + .aia-conv-row { margin-top: 3px; }
+.aia-row-tag {
+  flex: 0 0 auto; font-size: 11px; padding: 0 4px; border-radius: 3px;
+  background: rgba(37, 99, 235, .12); color: var(--aia-primary); line-height: 17px;
+}
+.aia-row-tag-a { background: rgba(16, 185, 129, .12); color: #059669; }
+.aia-conv-text {
+  flex: 1; min-width: 0; font-size: 12px; color: var(--aia-text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.aia-conv-q .aia-conv-text { font-weight: 600; }
+/* 答的内容占两行 */
+.aia-conv-a .aia-conv-text {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  white-space: normal; line-height: 1.45;
+}
+/* 底部元信息行：勾选框 + 站点 + 时间 */
+.aia-conv-meta {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px;
+  padding-top: 6px; border-top: 1px dashed var(--aia-border);
+}
+.aia-conv-meta .aia-checkbox { width: 14px; height: 14px; }
+.aia-conv-time { font-size: 10px; color: var(--aia-muted); margin-left: auto; }
+
+/* 卡片与列表项 */
+.aia-card, .aia-item {
+  background: var(--aia-surface); border: 1px solid var(--aia-border);
+  border-radius: 8px; padding: 10px;
+}
+.aia-item { transition: border-color .15s, box-shadow .15s; }
+.aia-item:hover { border-color: var(--aia-primary); box-shadow: 0 1px 6px rgba(37, 99, 235, .12); }
+.aia-item-title { font-size: 13px; font-weight: 600; color: var(--aia-text); }
+.aia-preview {
+  font-size: 12px; color: var(--aia-muted); margin-top: 4px; line-height: 1.5;
+  white-space: pre-line;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.aia-badge {
+  display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 999px;
+  background: var(--aia-hover); color: var(--aia-muted); border: 1px solid var(--aia-border);
+}
+.aia-badge-site {
+  background: rgba(124, 58, 237, .1); color: #7c3aed; border-color: rgba(124, 58, 237, .25);
+}
+.aia-tag {
+  display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 4px;
+  background: rgba(37, 99, 235, .1); color: var(--aia-primary);
+}
+
+/* 表单控件 */
+.aia-input, .aia-select {
+  width: 100%; padding: 6px 8px; font-size: 12px; color: var(--aia-text);
+  background: var(--aia-surface); border: 1px solid var(--aia-border);
+  border-radius: 6px; outline: none;
+}
+.aia-input:focus, .aia-select:focus { border-color: var(--aia-primary); }
+.aia-select { width: auto; max-width: 100%; }
+.aia-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--aia-muted); margin-top: 8px; }
+.aia-switch-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--aia-text); margin-top: 8px; }
+.aia-checkbox { width: 16px; height: 16px; accent-color: var(--aia-primary); cursor: pointer; }
+
+/* 按钮 */
+.aia-btn {
+  padding: 6px 10px; font-size: 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--aia-primary); background: var(--aia-primary); color: #fff;
+  transition: opacity .15s;
+}
+.aia-btn:hover { opacity: .85; }
+.aia-btn-ghost { background: transparent; color: var(--aia-primary); }
+.aia-btn-danger { background: transparent; color: #ef4444; border-color: #ef4444; }
+.aia-link { font-size: 12px; color: var(--aia-primary); background: none; border: 0; cursor: pointer; }
+.aia-link:hover { text-decoration: underline; }
+
+/* 代码内联 */
+.aia-code-inline {
+  font-family: Consolas, Monaco, monospace; font-size: 11px;
+  background: var(--aia-hover); padding: 1px 4px; border-radius: 3px;
+}
+
+/* 弹窗 */
+.aia-modal-mask {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, .55);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.aia-modal {
+  width: min(92%, 420px); max-height: 86vh; overflow-y: auto;
+  background: var(--aia-surface); color: var(--aia-text);
+  border: 1px solid var(--aia-border); border-radius: 12px; padding: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .35);
+}
+.aia-modal textarea {
+  width: 100%; min-height: 110px; padding: 8px; font-size: 12px; font-family: Consolas, Monaco, monospace;
+  color: var(--aia-text); background: var(--aia-surface-2);
+  border: 1px solid var(--aia-border); border-radius: 6px; resize: vertical; outline: none;
+}
+.aia-modal input[type="text"] {
+  width: 100%; padding: 6px 8px; font-size: 12px; color: var(--aia-text);
+  background: var(--aia-surface-2); border: 1px solid var(--aia-border); border-radius: 6px; outline: none;
+}
+.aia-var-label { display: block; font-size: 12px; color: var(--aia-muted); margin: 8px 0 4px; }
+
+/* 查看完整对话 */
+.aia-viewer { font-size: 12px; }
+.aia-viewer-meta { display: flex; align-items: center; gap: 8px; color: var(--aia-muted); font-size: 11px; margin-bottom: 10px; }
+.aia-viewer-section { margin-top: 10px; }
+.aia-viewer-label {
+  display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px;
+  background: rgba(37, 99, 235, .12); color: var(--aia-primary); margin-bottom: 4px;
+}
+.aia-viewer-label-a { background: rgba(16, 185, 129, .12); color: #059669; }
+.aia-viewer-text {
+  white-space: normal; word-break: break-word; line-height: 1.6;
+  color: var(--aia-text); background: var(--aia-surface-2);
+  border: 1px solid var(--aia-border); border-radius: 6px; padding: 8px;
+  margin-bottom: 6px;
+}
+/* 轻量 Markdown 渲染样式 */
+.aia-md-p { margin: 0 0 6px; }
+.aia-md-h { font-weight: 700; margin: 8px 0 4px; line-height: 1.35; }
+.aia-md-h1 { font-size: 1.25em; } .aia-md-h2 { font-size: 1.15em; } .aia-md-h3 { font-size: 1.05em; }
+.aia-md-h4, .aia-md-h5, .aia-md-h6 { font-size: 1em; }
+.aia-md-list { margin: 0 0 6px; padding-left: 20px; }
+.aia-md-list li { margin: 2px 0; }
+.aia-md-quote { border-left: 3px solid var(--aia-primary); padding-left: 8px; margin: 0 0 6px; color: var(--aia-muted); }
+.aia-md-code { background: var(--aia-hover); padding: 1px 4px; border-radius: 3px; font-size: .92em; }
+.aia-viewer-text a { color: var(--aia-primary); text-decoration: underline; }
+.aia-viewer-code-wrap { margin-bottom: 8px; border: 1px solid var(--aia-border); border-radius: 6px; overflow: hidden; }
+.aia-viewer-code-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 3px 8px; font-size: 10px; color: var(--aia-muted);
+  background: var(--aia-hover); border-bottom: 1px solid var(--aia-border);
+}
+.aia-viewer-code {
+  margin: 0; padding: 8px; max-height: 260px; overflow: auto;
+  font-family: Consolas, Monaco, "Courier New", monospace; font-size: 11px; line-height: 1.5;
+  color: var(--aia-text); background: var(--aia-surface-2); white-space: pre; tab-size: 4;
+}
+
+/* 轻提示 */
+.aia-toast {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  padding: 8px 14px; font-size: 12px; border-radius: 999px;
+  background: rgba(15, 23, 42, .9); color: #fff; z-index: 200;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+/* 空状态 */
+.aia-empty { text-align: center; color: var(--aia-muted); font-size: 12px; padding: 24px 8px; }
+
+/* 确保 hidden 工具类不被组件样式覆盖（模态框 / 提示默认隐藏） */
+.aia-modal-mask.hidden,
+.aia-toast.hidden { display: none !important; }
